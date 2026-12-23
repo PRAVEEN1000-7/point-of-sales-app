@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Mecandria POS design tokens (warm, modern bakery palette)
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-crust-50: #fdf8f3;
+  --color-crust-100: #faf0e6;
+  --color-crust-200: #f3dcc4;
+  --color-crust-300: #e9c29a;
+  --color-crust-400: #dba06a;
+  --color-crust-500: #cf8248;
+  --color-crust-600: #b45309;
+  --color-crust-700: #92400e;
+  --color-crust-800: #78350f;
+  --color-crust-900: #5c2a0c;
+
+  --color-berry-500: #e11d6b;
+  --color-berry-600: #c01658;
+
+  --font-display: "Georgia", "Times New Roman", serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-crust-50);
+  color: #3a2a1a;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, warm scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-crust-200);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crust-300);
+}
+
+/* --------------------------------------------------------------------------
+   Print styles for the bill receipt
+   The receipt is rendered into a #print-area appended to <body> (see
+   BillPrintArea). It is hidden on screen and shown only when printing.
+   -------------------------------------------------------------------------- */
+@media screen {
+  #print-area {
+    display: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-pop-in {
+  animation: popIn 0.15s ease-out;
+}
